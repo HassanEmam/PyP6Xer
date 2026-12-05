@@ -144,6 +144,15 @@ class TestSpecFieldNames:
         assert len(list(r.activities)) == 1
         assert len(list(r.activities)) == 1
 
+    def test_wbs_iterable_twice(self, tmp_path):
+        """WBSs.__iter__ returned self, so a second pass over r.wbss was empty."""
+        extra = ("%T\tPROJWBS\n"
+                 "%F\twbs_id\tproj_id\twbs_name\twbs_short_name\n"
+                 "%R\t10\t1\tRoot\tR")
+        r = Reader(_xer(tmp_path / "wbs.xer", extra_tables=extra))
+        assert len(list(r.wbss)) == 1
+        assert len(list(r.wbss)) == 1
+
     def test_class_registries_reset_between_files(self, tmp_path):
         one = _xer(tmp_path / "one.xer")
         Reader(one)
